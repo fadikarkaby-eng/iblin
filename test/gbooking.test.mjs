@@ -49,7 +49,7 @@ test('local server serves UI and only normalized read-only, same-origin API resp
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin=`http://127.0.0.1:${server.address().port}`;
   try{
     assert.equal((await fetch(origin)).status,200);
-    const r=await fetch(origin+'/api/appointments?from=2026-10-07&to=2026-10-07');const body=await r.text();assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');assert.ok(body.includes('Booked appointment'));assert.ok(!body.includes('Sample Client'));assert.ok(!body.includes('Sample service'));assert.ok(!body.includes('test-token'));assert.ok(!body.includes('must-not-leak'));
+    const r=await fetch(origin+'/api/appointments?from=2026-10-07&to=2026-10-07');const body=await r.text();assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');assert.ok(body.includes('Sample service'));assert.ok(body.includes('Sample Client'));assert.ok(!body.includes('Sample Specialist'));assert.ok(!body.includes('test-token'));assert.ok(!body.includes('must-not-leak'));
     assert.equal((await fetch(origin+'/api/appointments',{method:'POST'})).status,403);
     assert.equal((await fetch(origin+'/api/appointments?from=x&to=y')).status,400);
     assert.equal((await fetch(origin+'/api/appointments/cancel',{method:'POST',headers:{Origin:'https://unrelated.example'}})).status,403);
@@ -67,7 +67,7 @@ test('admin login, public redaction, CSRF, ownership and cancellation contract',
   const range='/api/appointments?from=2026-10-07&to=2026-10-07';
   let auth={};const post=(route,body,extra={})=>fetch(origin+route,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...auth,...extra},body:JSON.stringify(body)});
   try{
-    const publicBody=await(await fetch(origin+range)).json();assert.equal(publicBody.admin,false);assert.equal(publicBody.data[0].title,'Booked appointment');assert.notEqual(publicBody.data[0].id,'real-id');assert.equal(publicBody.data[0].client,undefined);
+    const publicBody=await(await fetch(origin+range)).json();assert.equal(publicBody.admin,false);assert.equal(publicBody.data[0].title,'Sample service');assert.notEqual(publicBody.data[0].id,'real-id');assert.equal(publicBody.data[0].client,'Sample Client');assert.equal(publicBody.data[0].worker,undefined);
     assert.equal((await post('/api/appointments/cancel',{id:'real-id',date:base.from})).status,401);
     assert.equal((await fetch(origin+'/api/booking-widget')).status,401);
     assert.equal((await post('/api/login',{username:'admin',password:'wrong'})).status,401);

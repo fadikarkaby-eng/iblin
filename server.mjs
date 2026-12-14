@@ -17,8 +17,8 @@ export function createAppServer(config){
   const assets=new Map([['/',['index.html','text/html; charset=utf-8']],['/index.html',['index.html','text/html; charset=utf-8']],['/styles.css',['styles.css','text/css']],['/app.js',['app.js','text/javascript']],['/data.js',['data.js','text/javascript']],['/ibillin-logo.png',['ibillin-logo.png','image/png']]]);
   const sessions=new Map(),attempts=new Map(),pending=new Set(),publicKey=nonce();
   // Fixed admin password stored as a salted scrypt hash, never sent to the browser.
-  const salt=config.adminPassword?randomBytes(16):Buffer.from('22eecb06bf7de1fa9c6512cc55301aa6','hex');
-  const passwordHash=config.adminPassword?scryptSync(config.adminPassword,salt,32):Buffer.from('fb73e7ba1e0a79ebcbcfdde76cb9053d16d665fa6a99075c501f5e71b06e3570','hex');
+  const salt=config.adminPassword?randomBytes(16):Buffer.from('010a24ca30d4c39aab8ecb1bdd83dfab','hex');
+  const passwordHash=config.adminPassword?scryptSync(config.adminPassword,salt,32):Buffer.from('a926720e43e50ef574b7fc85fc968a5abfa132f89fe15989d0e1aa08de226bf9','hex');
   const adminUser=config.adminUser||'admin';
   const publicOrigin=config.publicOrigin?new URL(config.publicOrigin).origin:null;
   const secure=publicOrigin?.startsWith('https:');
@@ -70,8 +70,8 @@ export function createAppServer(config){
       if(url.pathname==='/api/appointments'){
         const fetched=await fetchAppointments({...config,from:url.searchParams.get('from'),to:url.searchParams.get('to'),signal:AbortSignal.timeout(60000)});
         const all=fetched.filter(a=>!a.status.startsWith('CANCELLED'));
-        // Public projection is explicit: no customer names, real record IDs or service details.
-        const data=session?all:all.filter(a=>!['CANCELLED_BY_CLIENT','CANCELLED_BY_BUSINESS','CANCELLED_BY_ADMIN','DENIED','TIMED_OUT','CONFIRMED_MOVED'].includes(a.status)).map(a=>({id:createHmac('sha256',publicKey).update(a.id).digest('hex'),title:'Booked appointment',date:a.date,start:a.start,end:a.end,endDate:a.endDate,duration:a.duration,status:'BOOKED',worker:a.worker}));
+        // Public calendar shows the requested service and client display name; other client data stays private.
+        const data=session?all:all.filter(a=>!['CANCELLED_BY_CLIENT','CANCELLED_BY_BUSINESS','CANCELLED_BY_ADMIN','DENIED','TIMED_OUT','CONFIRMED_MOVED'].includes(a.status)).map(a=>({id:createHmac('sha256',publicKey).update(a.id).digest('hex'),title:a.title,date:a.date,start:a.start,end:a.end,endDate:a.endDate,duration:a.duration,status:'BOOKED',client:a.client}));
         return json(200,{data,businessId:config.businessId,admin:!!session});
       }
       const asset=assets.get(url.pathname);if(!asset)return json(404,{error:'Not found'});

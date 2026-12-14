@@ -6,28 +6,28 @@ const errors={
  'Sign-in is temporarily busy. Try again later.':'הכניסה אינה זמינה כרגע. יש לנסות שוב מאוחר יותר.',
  'Session verification failed. Sign in again.':'אימות החיבור נכשל. יש להיכנס שוב.',
  'The request must come from this calendar.':'הבקשה חייבת להישלח מתוך היומן הזה.',
- 'Invalid appointment ID.':'מזהה התור אינו תקין.',
- 'Cancellation is already in progress.':'ביטול התור כבר מתבצע.',
- 'This appointment was not found in this business on the selected date.':'התור לא נמצא בעסק זה בתאריך שנבחר.',
- 'This appointment is not in a cancellable status. Refresh the calendar.':'לא ניתן לבטל את התור במצבו הנוכחי. יש לרענן את היומן.',
+ 'Invalid appointment ID.':'מזהה האימון אינו תקין.',
+ 'Cancellation is already in progress.':'ביטול האימון כבר מתבצע.',
+ 'This appointment was not found in this business on the selected date.':'האימון לא נמצא בעסק זה בתאריך שנבחר.',
+ 'This appointment is not in a cancellable status. Refresh the calendar.':'לא ניתן לבטל את האימון במצבו הנוכחי. יש לרענן את היומן.',
  'Cancellation could not be verified. Refresh the calendar before retrying.':'לא ניתן לוודא אם הביטול בוצע. יש לרענן את היומן לפני ניסיון נוסף.',
- 'Cancellation was not confirmed by the API. Refresh the calendar before retrying.':'המערכת לא אישרה את ביטול התור. יש לרענן את היומן לפני ניסיון נוסף.',
+ 'Cancellation was not confirmed by the API. Refresh the calendar before retrying.':'המערכת לא אישרה את ביטול האימון. יש לרענן את היומן לפני ניסיון נוסף.',
  'Choose a valid date range of at most 90 days.':'יש לבחור טווח תאריכים תקין של עד 90 ימים.',
  'API credentials are not configured. Restart the server and enter your token.':'פרטי הגישה לשירות לא הוגדרו. יש להפעיל מחדש את השרת ולהזין את מפתח הגישה.',
  'The request timed out. Try a shorter date range.':'תם הזמן המוקצב לבקשה. כדאי לבחור טווח תאריכים קצר יותר.',
- 'Could not reach the appointment API. Check network access and retry.':'לא ניתן להתחבר לשירות התורים. יש לבדוק את החיבור לרשת ולנסות שוב.',
- 'Too many appointments. Select a shorter date range.':'נמצאו תורים רבים מדי. יש לבחור טווח תאריכים קצר יותר.',
- 'The appointment API returned an incomplete page. Please refresh.':'שירות התורים החזיר נתונים חלקיים. יש לרענן את היומן.',
- 'The appointment API returned a non-JSON response. Check the configured endpoint.':'שירות התורים החזיר תשובה בפורמט לא תקין. יש לבדוק את כתובת השירות.',
- 'The appointment API returned an invalid JSON-RPC response.':'שירות התורים החזיר תשובה לא תקינה.',
- 'The appointment API returned an unexpected response.':'שירות התורים החזיר תשובה לא צפויה.',
- 'The API returned an invalid appointment ID or start time.':'התקבלו פרטי תור לא תקינים מהשירות.',
- 'The API returned an invalid duration.':'משך התור שהתקבל מהשירות אינו תקין.',
- 'API hostname could not be resolved.':'לא ניתן לאתר את כתובת שירות התורים.',
- 'API hostname lookup failed.':'איתור כתובת שירות התורים נכשל.',
- 'The API server refused the connection.':'שרת התורים סירב לחיבור.',
- 'The API connection was interrupted.':'החיבור לשירות התורים נותק.',
- 'The API connection timed out.':'תם הזמן המוקצב לחיבור לשירות התורים.',
+ 'Could not reach the appointment API. Check network access and retry.':'לא ניתן להתחבר לשירות האימונים. יש לבדוק את החיבור לרשת ולנסות שוב.',
+ 'Too many appointments. Select a shorter date range.':'נמצאו אימונים רבים מדי. יש לבחור טווח תאריכים קצר יותר.',
+ 'The appointment API returned an incomplete page. Please refresh.':'שירות האימונים החזיר נתונים חלקיים. יש לרענן את היומן.',
+ 'The appointment API returned a non-JSON response. Check the configured endpoint.':'שירות האימונים החזיר תשובה בפורמט לא תקין. יש לבדוק את כתובת השירות.',
+ 'The appointment API returned an invalid JSON-RPC response.':'שירות האימונים החזיר תשובה לא תקינה.',
+ 'The appointment API returned an unexpected response.':'שירות האימונים החזיר תשובה לא צפויה.',
+ 'The API returned an invalid appointment ID or start time.':'התקבלו פרטי אימון לא תקינים מהשירות.',
+ 'The API returned an invalid duration.':'משך האימון שהתקבל מהשירות אינו תקין.',
+ 'API hostname could not be resolved.':'לא ניתן לאתר את כתובת שירות האימונים.',
+ 'API hostname lookup failed.':'איתור כתובת שירות האימונים נכשל.',
+ 'The API server refused the connection.':'שרת האימונים סירב לחיבור.',
+ 'The API connection was interrupted.':'החיבור לשירות האימונים נותק.',
+ 'The API connection timed out.':'תם הזמן המוקצב לחיבור לשירות האימונים.',
  'The API TLS certificate has expired.':'תוקף תעודת האבטחה של השירות פג.',
  'The API TLS certificate could not be verified.':'לא ניתן לאמת את תעודת האבטחה של השירות.',
  'The API TLS certificate chain could not be verified.':'לא ניתן לאמת את שרשרת תעודות האבטחה של השירות.',
@@ -35,8 +35,8 @@ const errors={
 };
 const errorText=message=>{
  if(errors[message])return errors[message];
- const http=message?.match(/HTTP (\d+)/);if(http)return `שירות התורים החזיר שגיאה (HTTP ${http[1]}).`;
- const code=message?.match(/\(code ([^)]+)\)/);if(code)return `הפעולה נדחתה על ידי שירות התורים (קוד ${code[1]}). יש לרענן את היומן ולבדוק את הרשאות הגישה.`;
+ const http=message?.match(/HTTP (\d+)/);if(http)return `שירות האימונים החזיר שגיאה (HTTP ${http[1]}).`;
+ const code=message?.match(/\(code ([^)]+)\)/);if(code)return `הפעולה נדחתה על ידי שירות האימונים (קוד ${code[1]}). יש לרענן את היומן ולבדוק את הרשאות הגישה.`;
  return 'לא ניתן להשלים את הפעולה. יש לנסות שוב.';
 };
 export const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -47,7 +47,7 @@ export const appointments={async list(from,to,signal){
   let body;
   try{body=await response.json();}catch{throw new Error(`שרת היומן החזיר תשובה לא תקינה (HTTP ${response.status}). יש להפעיל את היומן באמצעות npm start.`);}
   if(!response.ok)throw new Error(errorText(body?.error));
-  if(!Array.isArray(body?.data))throw new Error('התקבלו נתוני תורים לא תקינים.');appointments.admin=body.admin===true;return body.data;
+  if(!Array.isArray(body?.data))throw new Error('התקבלו נתוני אימונים לא תקינים.');appointments.admin=body.admin===true;return body.data;
 }};
 export async function api(path,{method='GET',body,csrf}={}){
   let response,data;
